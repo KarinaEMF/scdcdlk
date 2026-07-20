@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nene's site ✿</title>
+<style>
+  :root{
+    --pink-bg: #fdf1f5;
+    --pink-line: #f3b8ce;
+    --pink-deep: #e78aac;
+    --pink-mid: #f7d6e2;
+    --pink-pale: #fdf7f9;
+    --ink: #6b5560;
+    --cream: #fffaf6;
+    --yellow: #f5e6a8;
+    --sage: #cfe0c3;
+    --shadow: rgba(231,138,172,0.25);
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    background: var(--pink-bg);
+    background-image:
+      radial-gradient(circle at 8% 15%, rgba(247,214,226,0.6) 0, transparent 35%),
+      radial-gradient(circle at 92% 80%, rgba(247,214,226,0.6) 0, transparent 35%);
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    color: var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding: 40px 16px;
+  }
+
+  .heart{
+    position:fixed;
+    color: var(--pink-line);
+    opacity:0.6;
+    font-size: 28px;
+    pointer-events:none;
+    user-select:none;
+  }
+
+  /* ---------- PAGE FRAME ---------- */
+  .frame{
+    width:100%;
+    max-width: 640px;
+    border: 2px solid var(--pink-line);
+    border-radius: 6px;
+    background: var(--pink-pale);
+    box-shadow: 0 0 0 6px var(--pink-bg), 0 8px 30px var(--shadow);
+    overflow:hidden;
+  }
+
+  .logo-row{
+    text-align:center;
+    padding: 8px 0 6px;
+    border-bottom: 1px solid var(--pink-mid);
+  }
+
+  .logo-gif{
+    max-width: 260px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .titlebar{
+    padding: 8px 18px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--pink-mid);
+    color: var(--pink-deep);
+  }
+
+  .subline{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 8px 18px;
+    border-bottom: 1px solid var(--pink-mid);
+    font-size: 14px;
+  }
+
+  .subline .navlinks a{
+    color: var(--ink);
+    text-decoration: underline;
+    margin-left: 10px;
+    cursor:pointer;
+  }
+  .subline .navlinks a.active{
+    color: var(--pink-deep);
+    font-weight:bold;
+  }
+
+  .kr-line{
+    padding: 6px 18px;
+    border-bottom: 1px solid var(--pink-mid);
+    font-size: 13px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .kr-line .menu a{
+    color: var(--ink);
+    text-decoration:underline;
+    margin-left: 12px;
+    cursor:pointer;
+  }
+  .kr-line .menu a.active{
+    color: var(--pink-deep);
+    font-weight:bold;
+  }
+
+  /* ---------- PAGE ONE CONTENT ---------- */
+  .profile-row{
+    display:flex;
+    gap: 14px;
+    padding: 16px;
+    border-bottom: 1px solid var(--pink-mid);
+  }
+
+  .pfp{
+    width: 150px;
+    height: 150px;
+    flex-shrink:0;
+    border-radius: 4px;
+    overflow:hidden;
+    border: 2px solid var(--pink-line);
+    background: linear-gradient(160deg,#e9c9d6,#f6dfe8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 12px;
+    color: var(--pink-deep);
+    text-align:center;
+  }
+
+  .pfp img, .fp-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .info{ flex: 1; }
+
+  .info h1{
+    font-size: 22px;
+    color: var(--pink-deep);
+    margin: 0 0 4px;
+  }
+  .info p{
+    margin: 2px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .info .accent{ color:var(--pink-deep); font-weight:bold; }
+
+  .friend-btn{
+    display:inline-block;
+    margin-top: 10px;
+    background: var(--pink-mid);
+    color: var(--ink);
+    border: 1px solid var(--pink-line);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    cursor:pointer;
+  }
+  .friend-btn:hover{ background: var(--pink-line); }
+
+  .vtuber-tag{
+    display:inline-block;
+    margin-top:8px;
+    font-size: 12px;
+    background: var(--cream);
+    border: 1px solid var(--pink-mid);
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  /* ---------- FAVORITES & MUSIC PLAYER SECTION ---------- */
+  .fav-box{
+    width: 260px;
+    flex-shrink: 0;
+    font-size: 12.5px;
+    padding-left: 16px;
+    margin-left: -10px;
+    border-left: 1px dashed var(--pink-mid);
+ }
+
+  .fav-text-box {
+    border: 1px solid var(--pink-mid);
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #fffdfd;
+    margin-bottom: 10px;
+  }
+
+  .fav-text-box p {
+    margin: 4px 0;
+    line-height: 1.5;
+  }
+
+  .badge {
+    background: #fde2eb;
+    color: var(--pink-deep);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+    display: inline-block;
+    margin-right: 2px;
+  }
+
+  .stickers{ 
+    display: flex; 
+    align-items: center;
+    justify-content: space-around; 
+    gap: 4px; 
+    margin: 10px 0 12px; 
+    min-height: 40px;
+  }
+
+  .sticker-gif {
+    max-height: 38px;
+    width: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .player-card {
+    background: #fffdfd;
+    border: 1px solid var(--pink-mid);
+    border-radius: 6px;
+    padding: 8px;
+  }
+
+  .player{
+    font-size: 11px;
+    display:flex;
+    align-items:center;
+    gap: 6px;
+    color: var(--pink-deep);
+  }
+
+  .player .bar{
+    flex:1;
+    height:3px;
+    background: var(--pink-mid);
+    position:relative;
+    border-radius: 2px;
+  }
+
+  .player .bar::after{
+    content:'';
+    position:absolute; 
+    left:0; 
+    top:-2px;
+    width:7px; 
+    height:7px; 
+    border-radius:50%;
+    background: var(--pink-deep);
+  }
+
+  .player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--ink);
+    user-select: none;
+  }
+
+  .player-controls span {
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .player-controls span:hover {
+    color: var(--pink-deep);
+  }
+
+  /* ---------- ICON ROW ---------- */
+  .icon-row{
+    display:flex;
+    border-bottom: 1px solid var(--pink-mid);
+  }
+  .icon-item{
+    flex:1;
+    text-align:center;
+    padding: 18px 8px;
+    border-right: 1px solid var(--pink-mid);
+    cursor:pointer;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+  }
+  .icon-item:last-child{ border-right:none; }
+  .icon-item:hover{ background: var(--pink-mid); }
+
+  .icon-glyph{
+    width: 40px; 
+    height: 40px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--pink-line);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    overflow: hidden;
+    color: var(--pink-deep);
+  }
+
+  .icon-glyph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .icon-item span{ font-size: 13px; }
+
+  .rules{
+    display:flex;
+    gap: 10px;
+    padding: 16px;
+    border-bottom: 1px solid var(--pink-mid);
+  }
+  .rules .col{ flex:1; }
+  .rules h3{
+    background: var(--pink-line);
+    color: #fff;
+    display:inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin: 0 0 8px;
+  }
+  .rules .box{
+    background: var(--cream);
+    border: 1px solid var(--pink-mid);
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 100px;
+  }
+  .rules .btns{
+    display:flex; gap:6px; margin-top:8px;
+  }
+  .rules button{
+    flex:1;
+    font-size: 12px;
+    padding: 5px 0;
+    border-radius: 4px;
+    border: 1px solid var(--pink-line);
+    background: var(--pink-pale);
+    cursor:pointer;
+  }
+  .rules button:hover{ background: var(--pink-mid); }
+
+  .footer-line{
+    display:flex;
+    justify-content:flex-end;
+    padding: 10px 18px;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--pink-mid);
+  }
+  .footer-line a{ color: var(--ink); text-decoration: underline; margin-left: 8px; }
+
+  .carrd-credit{
+    text-align:center;
+    padding: 16px;
+    font-size: 12px;
+    color: #c9a7b5;
+  }
+
+  /* ---------- PAGE TWO: CORKBOARD ---------- */
+  .board-page{ display:none; }
+  .board-topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 10px 18px;
+    background: var(--pink-mid);
+    border-bottom: 1px solid var(--pink-line);
+  }
+  .pill-btn{
+    background: var(--cream);
+    border: 1px solid var(--pink-line);
+    border-radius: 14px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    cursor:pointer;
+    color: var(--ink);
+  }
+  .pill-btn:hover{ background:#fff; }
+
+  .board-header{
+    display:flex;
+    justify-content:space-between;
+    background: var(--pink-mid);
+    padding: 12px 22px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--pink-deep);
+    font-size: 20px;
+    border-bottom: 1px solid var(--pink-line);
+  }
+
+  .corkboard{
+    position: relative;
+    padding: 26px 18px 40px;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(231,138,172,0.05) 40px),
+      var(--cream);
+    min-height: 520px;
+  }
+
+  .board-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 26px;
+  }
+
+  .board-card{
+    background: var(--pink-pale);
+    border: 1px solid var(--pink-mid);
+    border-radius: 6px;
+    padding: 10px;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.06);
+    cursor:pointer;
+    transition: transform 0.15s ease;
+    font-size: 12px;
+  }
+  .board-card:hover{ transform: translateY(-3px) rotate(-0.5deg); }
+  .board-card img{
+    width:100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    display:block;
+    background: linear-gradient(160deg,#e9c9d6,#f6dfe8);
+  }
+  .board-card .ctitle{
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--pink-deep);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .board-card .cmeta{ color: #a7899a; font-size:11px; }
+
+  /* ---------- POST DETAIL PAGE ---------- */
+  .post-page{ display:none; }
+  .post-nav{
+    display:flex;
+    justify-content:space-between;
+    padding: 10px 18px;
+    background: var(--pink-mid);
+    border-bottom: 1px solid var(--pink-line);
+  }
+  .post-topic-bar{
+    display:flex;
+    justify-content:space-between;
+    padding: 12px 22px;
+    background: var(--pink-mid);
+    border-bottom: 1px solid var(--pink-line);
+  }
+  .post-topic-bar .left{ font-family: Georgia, serif; font-style:italic; color:var(--pink-deep); font-size: 18px; }
+  .post-topic-bar .right{ color: var(--ink); font-size: 14px; }
+
+  .post-body{
+    padding: 24px 22px;
+    background: var(--cream);
+  }
+
+  .album-card{
+    max-width: 460px;
+    margin: 0 auto;
+    background: #fdf3f0;
+    border: 1px solid #e9c9c0;
+    border-radius: 6px;
+    padding: 16px;
+    position: relative;
+  }
+  .album-card .album-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    font-size: 12px; font-weight:bold; letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .album-card .album-handle{ font-weight: normal; background: #f6dcd6; padding: 2px 8px; border-radius:3px; }
+  .album-inner{
+    border: 1px solid #d9b7ae;
+    border-radius: 4px;
+    padding: 14px;
+    display:flex;
+    gap: 14px;
+  }
+  .album-cols{
+    display:flex; justify-content:space-between; font-size:11px; margin-bottom:10px;
+  }
+  .album-left{ flex:1; }
+  .album-thumb{
+    width: 130px; height:130px; flex-shrink:0;
+    border-radius: 4px;
+    background: linear-gradient(160deg,#333 20%, #7a2e2e 60%, #1a1a1a);
+    align-self:flex-end;
+  }
+  .track-list{ font-size: 13px; line-height: 1.9; }
+  .track-list .tt{ font-weight:bold; font-size: 22px; letter-spacing:1px; margin-bottom: 6px; }
+  .concept-row{
+    display:flex; justify-content:space-between;
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .concept-row .label{ font-weight:bold; }
+
+  .post-text{
+    max-width: 460px;
+    margin: 18px auto 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    background: var(--pink-pale);
+    border: 1px solid var(--pink-mid);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+
+  /* ---------- PAGE THREE: FRIENDS / ABOUT ME ---------- */
+  .friends-page{ display:none; }
+
+  .fp-topnav{
+    display:flex;
+    align-items:center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--pink-mid);
+    border-bottom: 1px solid var(--pink-line);
+  }
+  .fp-topnav .home-link{
+    display:flex;
+    align-items:center;
+    gap: 6px;
+    background: var(--cream);
+    border: 1px solid var(--pink-line);
+    border-radius: 14px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    font-weight:bold;
+    color: var(--pink-deep);
+    cursor:pointer;
+  }
+  .fp-topnav .home-link:hover{ background:#fff; }
+
+  .fp-banner{
+    height: 150px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0) 60%, var(--cream) 100%),
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5), transparent 40%),
+      linear-gradient(120deg, #e9c9d6, #cfe0c3 55%, #f5e6a8);
+    position: relative;
+  }
+
+  .fp-identity{
+    display:flex;
+    align-items:flex-end;
+    gap: 14px;
+    padding: 0 20px;
+    margin-top: -46px;
+    position: relative;
+  }
+  .fp-avatar{
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    border: 4px solid var(--cream);
+    background: linear-gradient(160deg,#e9c9d6,#f6dfe8);
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 11px; color: var(--pink-deep); text-align:center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    overflow: hidden;
+  }
+  .fp-name-block{ padding-bottom: 6px; }
+  .fp-name-block h2{
+    margin: 0;
+    font-size: 20px;
+    color: var(--pink-deep);
+  }
+  .fp-name-block .handle{
+    font-size: 12.5px;
+    color: #a7899a;
+  }
+
+  .fp-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 6px;
+    padding: 14px 20px 0;
+    font-size: 12px;
+  }
+  .fp-tags span{
+    background: var(--pink-mid);
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+
+  .fp-body{
+    display:flex;
+    gap: 18px;
+    padding: 18px 20px 24px;
+  }
+  .fp-main{ flex: 1.6; }
+  .fp-side{ flex: 1; }
+
+  .fp-card{
+    background: var(--cream);
+    border: 1px solid var(--pink-mid);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .fp-card h3{
+    margin: 0 0 8px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--pink-deep);
+    text-transform: uppercase;
+  }
+  .fp-card p{
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .friend-list{ list-style:none; margin:0; padding:0; }
+  .friend-list li{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--pink-mid);
+    font-size: 12.5px;
+  }
+  .friend-list li:last-child{ border-bottom:none; }
+  .friend-avatar{
+    width: 28px; height:28px;
+    border-radius:50%;
+    background: linear-gradient(160deg,#cfe0c3,#f5e6a8);
+    flex-shrink:0;
+  }
+  .friend-list .fname{ font-weight:bold; color: var(--ink); }
+  .friend-list .fhandle{ color:#a7899a; font-size:11px; display:block; }
+
+  .obsession-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 8px;
+  }
+  .obsession-pills span{
+    background: #fff;
+    border: 1px solid var(--pink-mid);
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--ink);
+    display:flex;
+    align-items:center;
+    gap: 5px;
+  }
+  .obsession-pills .star{ color: #e0b23c; }
+
+  /* ---------- FAVORITES & FANDOMS SECTION ---------- */
+  .fav-characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .char-card {
+    background: #fff;
+    border: 1px solid var(--pink-mid);
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .char-card img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .char-name {
+    font-weight: bold;
+    color: var(--pink-deep);
+  }
+  .char-fandom {
+    font-size: 11px;
+    color: #a7899a;
+  }
+  
+  .custom-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 2px;
+  }
+
+  @media (max-width: 480px){
+    .fp-body{ flex-direction: column; }
+    .profile-row{ flex-direction: column; }
+    .fav-box{ border-left:none; border-top:1px dashed var(--pink-mid); padding-left:0; padding-top:8px; width:auto; }
+    .rules{ flex-direction: column; }
+    .board-grid{ grid-template-columns: 1fr; }
+    .album-inner{ flex-direction: column-reverse; }
+    .album-thumb{ width:100%; height: 140px; align-self:auto; }
+  }
+</style>
+</head>
+<body>
+
+<span class="heart" style="top:6%; right:9%;">♡</span>
+<span class="heart" style="bottom:5%; left:7%;">♡</span>
+
+<div class="frame">
+
+  <div id="page-one">
+    <div class="logo-row">
+      <img src="https://media.tenor.com/6mVYzxP504sAAAAi/divider.gif" alt="divider" class="logo-gif">
+    </div>
+    <div class="titlebar">✎ · ♡ · @nene's site ! · ⊹ ·</div>
+    <div class="subline">
+      <span>shu my beloved!</span>
+      <span class="navlinks">
+        <a class="active" onclick="showPage('page-one')">page one</a>
+        <a onclick="showPage('page-two')">page two</a>
+      </span>
+    </div>
+    <div class="kr-line">
+      <span>금성, 사랑의 행성</span>
+      <span class="menu">
+        <a class="krlink active" onclick="showPage('page-one')">Home</a>
+        <a class="krlink" href="#">Music</a>
+        <a class="krlink" onclick="showPage('page-three')">Friends</a>
+        <a class="krlink" href="#">Help</a>
+      </span>
+    </div>
+
+    <div class="profile-row">
+      <div class="pfp">
+        <img src="https://i.pinimg.com/originals/07/f0/2b/07f02b6288ddee2640060199b4c12d42.gif" alt="nene profile picture">
+      </div>
+      <div class="info">
+        <h1>nene ♡</h1>
+        <p>or bean · she/they/its · 14<br>
+        isfp-t · <span class="accent">#2103</span> ✶ mexican<br>
+        10/19 🎂<br>
+        cis & pan · esp/eng ok!</p>
+        <div class="friend-btn">Friend @cattpoir!</div><br>
+        <div class="vtuber-tag">@cattpoir - vtubers ♡</div>
+      </div>
+      
+      <div class="fav-box">
+        <div class="fav-text-box">
+          <p><span class="badge">Yay!</span> <u>Ket!</u> ♡♡, cattos !, <b>ike!!</b>, <b>luca!!</b> 🦁, plushies, sweets, rain, tea, the cold, <span style="color:var(--pink-deep)">#pink</span> 💞</p>
+          <p><span class="badge">Ew..</span> kids, thunder, math</p>
+        </div>
+
+        <div class="stickers">
+          <img class="sticker-gif" src="https://media1.tenor.com/m/I-hJFmFCVBcAAAAd/eimiko-miko.gif" alt="shushucherry">
+          <img class="sticker-gif" src="https://media1.tenor.com/m/ab_a5z_kjX4AAAAd/pink.gif" alt="Cute GIF 3">
+          <img class="sticker-gif" src="https://media.tenor.com/1lM1Mf7mV6EAAAAj/yumemizuki-mizuki-mizuki.gif" alt="Genshin">
+          <img class="sticker-gif" src="https://media.tenor.com/cXxGw6Rdx9YAAAAj/yess.gif" alt="Blossoms!">
+        </div>
+
+        <div class="player-card">
+          <div class="player">
+            00:00 <span class="bar"></span> : ∞
+          </div>
+          <div class="player-controls">
+            <span title="Shuffle">⇄</span>
+            <span title="Previous">◁</span>
+            <span title="Pause">❚❚</span>
+            <span title="Next">▷</span>
+            <span title="Repeat">↻</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="icon-row">
+      <a href="https://www.tiktok.com/@kayirbwkhn6" target="_blank" rel="noopener" class="icon-item">
+        <div class="icon-glyph">
+          <img src="https://i.pinimg.com/736x/82/42/57/8242570c67035b3d245f55b906be510e.jpg" alt="main">
+        </div>
+        <span>main</span>
+      </a>
+
+      <a href="https://pin.it/3W8KKao1F" target="_blank" rel="noopener" class="icon-item">
+        <div class="icon-glyph">
+          <img src="https://i.pinimg.com/736x/5a/d7/8e/5ad78e5164ec61bf0ec44457017a2ab0.jpg" alt="pin">
+        </div>
+        <span>pin</span>
+      </a>
+
+      <a href="https://open.spotify.com/user/31la3o2kymteyx6qyqqeovlie6zi" target="_blank" rel="noopener" class="icon-item">
+        <div class="icon-glyph">
+          <img src="https://i.pinimg.com/736x/22/a1/b4/22a1b4551de116d14a564ad70bb7d97c.jpg" alt="spotify">
+        </div>
+        <span>spotify</span>
+      </a>
+
+      <a href="https://www.instagram.com/_ouija696s/" target="_blank" rel="noopener" class="icon-item">
+        <div class="icon-glyph">
+          <img src="https://i.pinimg.com/736x/5c/c5/6c/5cc56cf92d1d66927b0b4bd1f9a1de26.jpg" alt="instagram">
+        </div>
+        <span>instagram</span>
+      </a>
+    </div>
+
+    <div class="rules">
+      <div class="col">
+        <h3>Before you follow</h3>
+        <div class="box">clingy, prefer interaction over dm, pls start convo first (ill try to first w/ mutuals), I tend to get jealous easily,, i use gifs a lot, <u>keyboard spam</u>, grammar errors, i tend to talk abt my hyperfixations a lot?!?!?</div>
+      </div>
+      <div class="col">
+        <h3>Don't follow if</h3>
+        <div class="box">you are a rad fem or a fujoshi, <u>mcyt/bts twt</u>, basic dni criteria, loli or waifu terms, say kys jokes or die jokes, don't respect triggers, no common interest, <u>sexualize minors</u>
+        <div class="btns">
+          <button>Agree</button><button>Cancel</button><button>Return</button>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-line"><a href="#">Log Out</a><a href="#">iinofai</a></div>
+    <div class="carrd-credit">( Made with Carrd )</div>
+  </div>
+
+  <div id="page-two" class="board-page">
+    <div class="board-topbar">
+      <span class="pill-btn" onclick="showPage('page-one')">← go back</span>
+      <span class="pill-btn" onclick="showPage('page-two')">refresh</span>
+    </div>
+    <div class="board-header">
+      <span>cosmos</span>
+      <span>studio ghibli</span>
+    </div>
+
+    <div class="corkboard">
+      <div class="board-grid" id="board-grid"></div>
+    </div>
+  </div>
+
+  <div id="page-three" class="friends-page">
+    <div class="fp-topnav">
+      <span class="home-link" onclick="showPage('page-one')">🏠 Home</span>
+    </div>
+
+    <div class="fp-banner"></div>
+    <div class="fp-identity">
+      <div class="fp-avatar">
+        <img src="https://i.pinimg.com/originals/07/f0/2b/07f02b6288ddee2640060199b4c12d42.gif" alt="nene profile picture">
+      </div>
+      <div class="fp-name-block">
+        <h2>nene ♡</h2>
+        <span class="handle">@nene · she/they/its · 14</span>
+      </div>
+    </div>
+
+    <div class="fp-tags">
+      <span>isfp-t</span>
+      <span>mexican</span>
+      <span>cis & pan</span>
+      <span>esp/eng ok!</span>
+      <span>10/19 🎂</span>
+    </div>
+
+    <div class="fp-body">
+      <div class="fp-main">
+        <div class="fp-card">
+          <h3>:: about me</h3>
+          <p>Hii! My name is nene, but feel free to call me whatever you like ♡ I'm an introvert who prefers indoor activities like watching vtubers, playing games, and reading. I've been into my hyperfixations for as long as I can remember, and I get attached to things (and people!) pretty easily. Not much of a talker at first, but once I warm up to you, I can be a bit much lol. I use a lot of gifs, keyboard spam, and I ramble about my interests way too much?!?!</p>
+        </div>
+        <div class="fp-card">
+          <h3>currently into</h3>
+          <div class="obsession-pills">
+            <span><span class="star">★</span> vtubers</span>
+            <span><span class="star">★</span> kpop concepts</span>
+            <span><span class="star">★</span> studio ghibli</span>
+            <span><span class="star">★</span> plushies</span>
+            <span><span class="star">★</span> #pink everything</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fp-side">
+        <div class="fp-card">
+          <h3>best friends</h3>
+          <ul class="friend-list">
+            <li>
+              <div class="friend-avatar"></div>
+              <div><span class="fname">cattpoir</span><span class="fhandle">@cattpoir</span></div>
+            </li>
+            <li>
+              <div class="friend-avatar"></div>
+              <div><span class="fname">ket</span><span class="fhandle">@ket</span></div>
+            </li>
+            <li>
+              <div class="friend-avatar"></div>
+              <div><span class="fname">ike</span><span class="fhandle">@ike</span></div>
+            </li>
+            <li>
+              <div class="friend-avatar"></div>
+              <div><span class="fname">luca</span><span class="fhandle">@luca</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="fp-card">
+          <h3>layout</h3>
+          <p style="font-size:11.5px; color:#a7899a;">This layout is a mix of a corkboard blog and an old-school profile card. Made with lots of love (and way too many pink hex codes) ♡</p>
+        </div>
+
+        <div class="fp-card">
+          <h3>favorite characters & fandoms</h3>
+          
+          <div style="margin-bottom:10px;">
+            <span class="custom-badge" style="background:#fde2eb; color:#e78aac;">Nijisanji</span>
+            <span class="custom-badge" style="background:#e3f2fd; color:#42a5f5;">Genshin Impact</span>
+            <span class="custom-badge" style="background:#f3e5f5; color:#ab47bc;">Project Sekai</span>
+            <span class="custom-badge" style="background:#e8f5e9; color:#66bb6a;">Ghibli</span>
+          </div>
+
+          <div class="fav-characters-grid">
+            <div class="char-card">
+              <img src="https://i.pinimg.com/736x/82/42/57/8242570c67035b3d245f55b906be510e.jpg" alt="Shu Yamino">
+              <div class="char-name">Shu Yamino</div>
+              <div class="char-fandom">Nijisanji EN</div>
+            </div>
+
+            <div class="char-card">
+              <img src="https://i.pinimg.com/736x/5a/d7/8e/5ad78e5164ec61bf0ec44457017a2ab0.jpg" alt="Mizuki">
+              <div class="char-name">Mizuki Akiyama</div>
+              <div class="char-fandom">PJSK</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="post-page" class="post-page">
+    <div class="post-nav">
+      <span class="pill-btn" onclick="showPage('page-two')">← go back</span>
+      <span class="pill-btn" onclick="showPage('page-one')">home</span>
+    </div>
+    <div class="post-topic-bar">
+      <span class="left" id="post-left">cosmos</span>
+      <span class="right" id="post-right">studio ghibli</span>
+    </div>
+    <div class="post-body" id="post-body">
+      </div>
+  </div>
+
+</div>
+
+<script>
+  const posts = [
+    {
+      id: 'mizu',
+      title: 'mizu — kpop concept',
+      meta: 'group idea · ghibli, shoujo',
+      thumbColor: 'linear-gradient(160deg,#dff0d8,#f7f2c9)',
+      type: 'note',
+      body: `<b>group name:</b> mizu<br>
+      <b>fandom name:</b> dreamers<br>
+      <b>members:</b> 6<br>
+      <b>generation:</b> 3rd / início da 4th<br>
+      <b>official colors:</b> yellow & pink<br>
+      <b>concept:</b> ghibli, shoujo<br>
+      <b>variety show:</b> mirai tv<br>
+      <b>company:</b> hybe<br>
+      <b>debut song:</b> day 1<br>
+      <b>known for:</b> lore & choreography<br><br>
+      <b>lore:</b> in the mizu universe, the members are travelers from different worlds, brought together by a mysterious fate. each one carries a magical amulet, a lost fragment of a story in time. together, they must piece it back together through music, wandering through magical realms, meeting gentle spirits, and facing the trials that test them.<br><br>
+      <b>member idea:</b> yeojin – loona, rei – ive, yujin – kep1er, nagomi – mayday, luda & seola – wjsn, hanni & haerin – nizz, moka & iroha – illit, tsuki – billlie`
+    },
+    {
+      id: 'fever',
+      title: 'FEVER — solo album ideas',
+      meta: 'concept: dark, mature, sexy',
+      thumbColor: 'linear-gradient(160deg,#333 20%, #7a2e2e 60%, #1a1a1a)',
+      type: 'album',
+      handle: '@hesoonev',
+      subline: 'solo, gg',
+      albumTitle: 'FEVER',
+      titleTrack: 'Easy — org. WJSN',
+      tracks: [
+        'Get It — org. Pristin',
+        'XXXX — org. Chungha',
+        'Los Angeles — org. Seulgi',
+        'Nobody Knows — org. Kiof ☆ (promo b-side)',
+        'Underwater — org. Red Velvet',
+        'MotoSpeed 24 — org. Bibi',
+        'Bye Bye — org. Red Velvet'
+      ],
+      concept: 'dark, mature, sexy'
+    }
+  ];
+
+  function renderBoard(){
+    const grid = document.getElementById('board-grid');
+    grid.innerHTML = '';
+    posts.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'board-card';
+      card.onclick = () => openPost(p.id);
+      card.innerHTML = `
+        <img style="background:${p.thumbColor}">
+        <div class="ctitle">${p.title}</div>
+        <div class="cmeta">${p.meta}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function openPost(id){
+    const p = posts.find(x => x.id === id);
+    if(!p) return;
+    document.getElementById('post-left').textContent = p.title;
+    document.getElementById('post-right').textContent = p.meta;
+    const body = document.getElementById('post-body');
+
+    if(p.type === 'album'){
+      body.innerHTML = `
+        <div class="album-card">
+          <div class="album-head">
+            <span>ALBUM IDEAS FOR YOU</span>
+            <span class="album-handle">${p.handle}</span>
+          </div>
+          <div class="album-cols">
+            <span>★ title-track</span>
+            <span>☆ promotional b-side</span>
+          </div>
+          <div class="album-inner">
+            <div class="album-left">
+              <div class="track-list">
+                <div class="tt">${p.albumTitle}</div>
+                <div>★ ${p.titleTrack}</div>
+                ${p.tracks.map(t => `<div>${t}</div>`).join('')}
+              </div>
+            </div>
+            <div class="album-thumb" style="background:${p.thumbColor}"></div>
+          </div>
+          <div class="concept-row">
+            <span class="label">CONCEPT:</span>
+            <span>${p.concept}</span>
+          </div>
+        </div>
+      `;
+    } else {
+      body.innerHTML = `<div class="post-text">${p.body}</div>`;
+    }
+    showPage('post-page');
+  }
+
+  function showPage(id){
+    ['page-one','page-two','post-page','page-three'].forEach(pid => {
+      document.getElementById(pid).style.display = (pid === id) ? 'block' : 'none';
+    });
+
+    const navlinks = document.querySelectorAll('.navlinks a');
+    navlinks.forEach(a => a.classList.remove('active'));
+    if(id === 'page-one' && navlinks[0]) navlinks[0].classList.add('active');
+    if(id === 'page-two' && navlinks[1]) navlinks[1].classList.add('active');
+
+    const krlinks = document.querySelectorAll('.kr-line .menu a.krlink');
+    krlinks.forEach(a => a.classList.remove('active'));
+    if(id === 'page-one' && krlinks[0]) krlinks[0].classList.add('active');
+    if(id === 'page-three' && krlinks[2]) krlinks[2].classList.add('active');
+
+    window.scrollTo(0,0);
+  }
+
+  renderBoard();
+  showPage('page-one');
+</script>
+
+</body>
+</html>
